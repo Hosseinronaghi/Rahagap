@@ -20,8 +20,16 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
-      - uses: android-actions/setup-android@v3
+          java-version: '21'
+      - name: Ensure the required Android SDK is installed
+        run: |
+          set -eu
+          packages=()
+          test -f "$ANDROID_HOME/platforms/android-35/android.jar" || packages+=("platforms;android-35")
+          test -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" || packages+=("build-tools;35.0.0")
+          if (( ${#packages[@]} )); then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "${packages[@]}"
+          fi
       - uses: gradle/actions/setup-gradle@v4
       - name: Build, test and lint
         run: |
