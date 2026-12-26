@@ -1,0 +1,10 @@
+// Persist identifiers/settings only. Never persist plaintext, passwords or unlocked keys.
+let opening;
+export function notificationDB(){return opening??=new Promise((resolve,reject)=>{const r=indexedDB.open('raha-gap-notify-v1:'+new URL('../',import.meta.url).pathname,1);r.onupgradeneeded=()=>{r.result.createObjectStore('settings');const s=r.result.createObjectStore('claims',{keyPath:'id'});s.createIndex('at','at');};r.onsuccess=()=>resolve(r.result);r.onerror=()=>{opening=null;reject(r.error);};});}
+export async function getBinding(){const db=await notificationDB();return new Promise((resolve,reject)=>{const r=db.transaction('settings').objectStore('settings').get('binding');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+export async function putBinding(value){const db=await notificationDB();return new Promise((resolve,reject)=>{const t=db.transaction('settings','readwrite');t.objectStore('settings').put(value,'binding');t.oncomplete=resolve;t.onerror=()=>reject(t.error);});}
+export async function claimNotification(id,at=Date.now()){
+ try{const db=await notificationDB();return await new Promise((resolve,reject)=>{let claimed=false;const t=db.transaction('claims','readwrite'),s=t.objectStore('claims'),r=s.get(id);r.onsuccess=()=>{if(r.result)return;claimed=true;s.put({id,at});const count=s.count();count.onsuccess=()=>{let excess=count.result-512;if(excess>0){const c=s.index('at').openCursor();c.onsuccess=()=>{const cursor=c.result;if(cursor&&excess-->0){cursor.delete();cursor.continue();}};}};};t.oncomplete=()=>resolve(claimed);t.onerror=()=>reject(t.error);});}catch{return false;}
+}
+export function isMuted(preferences,peer,now=Date.now()){const p=preferences?.find(p=>String(p.peer_id)===String(peer));if(!p?.muted_until)return false;return Date.parse(p.muted_until.replace(' ','T')+'Z')>now;}
+export function incomingChanges(previous,dialogs,uid){return dialogs.filter(d=>Number(d.unread_count)>0&&String(d.last_sender_id)!==String(uid)&&Number(d.last_message_id)>Number(previous.get(String(d.id))??0));}

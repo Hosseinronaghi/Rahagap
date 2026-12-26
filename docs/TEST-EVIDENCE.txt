@@ -1,0 +1,180 @@
+[serverb110]
+Core server checks: 40 passed.
+Feature server checks: 28 passed.
+Security server checks: 18 passed.
+Device server checks: 34 passed.
+PASS: deleting member preserves unused invitation capacity
+Admin deletion checks: 24 passed.
+Chat 0.10 server checks: 27 passed.
+Chat 0.11 server checks: 29 passed.
+Chat 0.11 server checks: 29 passed.
+Release 0.12 new checks: 48 passed.
+Chat 0.11 server checks: 29 passed.
+PASS: active friend visible when presence is enabled
+PASS: active friend hidden when presence is disabled
+PASS: new generation reloads history and transfers ownership
+PASS: 501 expired group messages removed in 3 batches
+Independent release13 checks: 56 passed.
+PASS: 101st dialog and unread counter are included
+Updater checks: 19 passed.
+All isolated PHP suites passed. Test databases are retained for inspection; no existing database was changed.
+[fallback]
+PASS: narrow Android simulation, missing bridge and randomUUID, single brand, friend and request taps, modal and root back
+[reui]
+PASS: compatible Android bridge receives single-toolbar handshake
+PASS: single Android toolbar still opens app settings
+PASS: failed friend load is distinct from empty list
+PASS: failed request load is distinct from empty list
+PASS: retrying requests also restores the friends list
+PASS: all four Android tabs fit in two rows at 290px with large text and a badge
+PASS: both Android tabs switch while offline
+PASS: reproduces overlapping notice on a short viewport
+PASS: overlapping notice does not intercept friends tap
+PASS: single-line header and groups removed from header desktop
+PASS: group tab opens the real list pane
+PASS: account opens with heading focus, no input auto-focus
+PASS: account modal does not change viewport scale
+PASS: settings category profile is reachable
+PASS: settings category appearance is reachable
+PASS: settings category notifications is reachable
+PASS: settings category privacy is reachable
+PASS: settings category sessions is reachable
+PASS: single-line header and groups removed from header touch
+PASS: group tab opens the real list pane
+PASS: account opens with heading focus, no input auto-focus
+PASS: account modal does not change viewport scale
+PASS: settings category profile is reachable
+PASS: settings category appearance is reachable
+PASS: settings category notifications is reachable
+PASS: settings category privacy is reachable
+PASS: settings category sessions is reachable
+PASS: no horizontal overflow at 320
+PASS: no horizontal overflow at 360
+PASS: no horizontal overflow at 393
+PASS: no horizontal overflow at 768
+PASS: no horizontal overflow at 900
+PASS: no horizontal overflow at 1280
+PASS: large text and dark mode keep native modal at scale one
+PASS: account profile is shown before delayed crypto completes
+PASS: fingerprints remain reachable after category reorganization
+PASS: Android conversation settings fill the visible page even when scale is 1.01
+PASS: opening settings releases the composer and asks Android to hide the keyboard
+PASS: settings back control remains reachable after scrolling
+PASS: back returns to the same open conversation
+PASS: Android settings remain reachable without leaving a one-to-one conversation
+PASS: a real encrypted message still reaches the touch client
+PASS: short 320px Android-style viewport with 130% text leaves visible message area and composer
+PASS: new delivery preserves the older scroll position
+PASS: new message control jumps to latest
+PASS: history finds an older encrypted message without inserting it into chat
+PASS: offline draft shows explicit queued state
+PASS: second offline message kept separately for the same recipient
+PASS: retry sends the same queued message
+PASS: retry drains new queue in order
+PASS: new group appears inside the group tab
+PASS: touch client accepts and opens group from navigation pane
+PASS: encrypted group sending survives list relocation
+PASS: ambiguous group submission freezes exact pending payload
+PASS: retry after actual server acceptance shows exactly one group message
+PASS: twenty megabyte group attachment decrypts byte-identically for joined member
+PASS: profile save works inside new account category
+PASS: admin category users remains reachable
+PASS: admin category invites remains reachable
+PASS: admin category health remains reachable
+PASS: admin category devices remains reachable
+PASS: admin category connection remains reachable
+PASS: admin category updates remains reachable
+PASS: updates show actual current backend version and schema
+PASS: disabling a single activation code clears its QR and retains a removable record
+PASS: activation code can be deleted from admin panel and its QR is cleared
+PASS: a delayed group notification cannot restore group titles after vault lock
+PASS: no browser JavaScript exceptions: 
+Release 1.1.0 UI checks passed: 68
+PASS: current version loads without uploading a package
+PASS: reviewed candidate version is shown separately
+PASS: changing ZIP invalidates install approval
+PASS: refresh cannot re-enable a superseded staged package
+PASS: late stage response cannot approve a changed form
+PASS: lost installation response offers finish after checking actual maintenance state
+Update state UI checks passed: 6
+PASS: outbox persistence contains cipher and no key/plaintext
+PASS: another account cannot enumerate or decrypt the first account queue
+PASS: wrong vault key cannot decrypt stored queue
+PASS: tampered ciphertext fails authentication
+PASS: explicit retain policy survives lock until unlock
+PASS: default lock policy removes durable queue
+PASS: expired queue record is purged and never restored
+PASS: save racing a lock cannot recreate a purged queue
+PASS: three encrypted drafts for one friend survive a retained lock in order
+PASS: discarding one draft preserves its neighbors
+PASS: outbox remains opt-in
+Offline queue checks: 11 passed.
+PASS: visible group read, delivery and deduplication; six simultaneous expirations and quote redaction
+[retry110]
+PASS: incoming friendship appears without refresh or focus event
+PASS: accepted friend appears immediately for recipient
+PASS: accepted friend appears automatically for requester
+PASS: ordinary signed message delivered
+PASS: both unlocked accounts show simultaneous conversation readiness
+PASS: ذخیره recipient cannot delete author message
+PASS: ذخیره reply resolves current original without retained plaintext snapshot
+PASS: ذخیره reaction picker contains 24 options
+PASS: ذخیره encrypted reaction reaches other peer
+PASS: ذخیره new reaction replaces previous reaction
+PASS: ذخیره selecting same reaction removes it
+PASS: ذخیره local search finds matching plaintext separately
+PASS: ذخیره authenticated deletion removes original and quoted plaintext for both peers
+PASS: twenty-megabyte encrypted attachment decrypts byte-identically in recipient browser
+PASS: oversize file blocked with Persian explanation
+PASS: leaving deletes conversation from the other open browser
+PASS: authenticated real WebRTC data channel connects between accounts
+PASS: direct encrypted text delivered
+PASS: direct text works in both directions
+PASS: مستقیم recipient cannot delete author message
+PASS: مستقیم reply resolves current original without retained plaintext snapshot
+PASS: مستقیم reaction picker contains 24 options
+PASS: مستقیم encrypted reaction reaches other peer
+PASS: مستقیم new reaction replaces previous reaction
+PASS: مستقیم selecting same reaction removes it
+PASS: مستقیم local search finds matching plaintext separately
+PASS: مستقیم authenticated deletion removes original and quoted plaintext for both peers
+PASS: direct twenty-megabyte chunked transfer has intact content
+PASS: one-minute self-destruct physically removes bubbles on both peers
+PASS: ending direct connection removes all its text and file links
+PASS: real WebRTC microphone track received by other browser
+PASS: voice transmits actual RTP packets
+PASS: mute disables outgoing microphone track
+PASS: ending voice releases remote media
+PASS: new controls fit mobile viewport
+PASS: no uncaught browser errors: 
+PASS: direct text, file, reactions, deletion and voice leave no message-content rows in database
+Live browser checks: 37 passed.
+[recovery]
+PASS: complete SQL dump identical after restore into isolated database
+PASS: login on restored copy; release 1.1.0
+[verify]
+Publisher signature and 105 file hashes verified for 1.0.4
+Publisher signature and 105 file hashes verified for 1.1.0
+[m1]
+1.0.3 -> 1.1.0 105 files verified
+1.1.0 OK: users, config, assets intact
+1.0.3 -> 1.0.4 105 files verified
+1.0.4 OK: users, config, assets intact
+1.0.4 -> 1.1.0 105 files verified
+1.1.0 OK: users, config, assets intact
+[apkverify]
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 88efc648e149982de36aa40787f1eee7f9cfaf165f43a9ff16bf3cd80bf6b2d7
+[apkinfo]
+package: name='ir.raha.gap' versionCode='23' versionName='1.1.0' platformBuildVersionName='15' platformBuildVersionCode='35' compileSdkVersion='35' compileSdkVersionCodename='15'
+[android]
+BUILD SUCCESSFUL in 8m 48s
+ir.raha.gap.ServerPolicyTest: 16 passed
+ir.raha.gap.MessageNoticePolicyTest: 4 passed
+ir.raha.gap.NativeFileAssemblerTest: 4 passed
+ir.raha.gap.ProtocolPolicyTest: 3 passed
+[local PHP CLI concurrent sync: workers samples p50_ms p95_ms elapsed_s]
+10 50 34.3 63.9 0.31
+30 150 36.2 95.0 0.35
+50 250 53.6 98.9 0.51

@@ -1,0 +1,33 @@
+{
+  "version": "1.1.0",
+  "build": "1fcfe26110fa",
+  "files": {
+    "qrcode.js": "qrcode.c345e191768f.js",
+    "compat.js": "compat.4bbc6ce36d18.js",
+    "crypto.js": "crypto.e5423390ab36.js",
+    "qr.js": "qr.e75850445783.js",
+    "trust.js": "trust.1285d9711912.js",
+    "poll.js": "poll.3809ad54868e.js",
+    "pwa.js": "pwa.bfc3d1a5ada1.js",
+    "rtc.js": "rtc.2e5f654d02fb.js",
+    "update-ui.js": "update-ui.33dd1651e763.js",
+    "chat-view.js": "chat-view.e5bc71341fa2.js",
+    "dialogs.js": "dialogs.8fc6b285a360.js",
+    "ui-shell.js": "ui-shell.e5edc1b66a9c.js",
+    "notification-store.js": "notification-store.79ed6e7148e1.js",
+    "notifications.js": "notifications.645aa2e45ecc.js",
+    "message-model.js": "message-model.0592afcfc6fd.js",
+    "message-ui.js": "message-ui.f31bb87adc28.js",
+    "file-transfer.js": "file-transfer.29acdf42b77c.js",
+    "groups.js": "groups.7aff8c84b497.js",
+    "experience.js": "experience.7f15f8927085.js",
+    "voice.js": "voice.f48cb5355248.js",
+    "offline-queue.js": "offline-queue.ea3b9bb38458.js",
+    "unlock-attempt.js": "unlock-attempt.c38ea8f86321.js",
+    "app.js": "app.7b892af22022.js",
+    "install.js": "install.6c84d9029006.js",
+    "upgrade.js": "upgrade.900df0e512e1.js",
+    "config-builder.js": "config-builder.84239cd4d36f.js",
+    "style.css": "style.a8d2475b0c63.css"
+  }
+}

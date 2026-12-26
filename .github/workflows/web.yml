@@ -1,0 +1,59 @@
+name: Web crypto and PHP syntax
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test-only-not-secret
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost -ptest-only-not-secret"
+          --health-interval=10s --health-timeout=5s --health-retries=10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, openssl, sodium, curl, zip, mbstring
+      - run: npm test
+      - name: Verify generated web assets
+        run: |
+          npm run build
+          git diff --exit-code -- public_html/gap
+          test -z "$(git ls-files --others --exclude-standard -- public_html/gap)"
+      - name: PHP syntax
+        run: find gap public_html -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Isolated MySQL integration and concurrency tests
+        env:
+          RAHA_TEST_DB_PREFIX: raha_gap_test_ci_${{ github.run_id }}_${{ github.run_attempt }}
+          RAHA_TEST_DB_PASSWORD: test-only-not-secret
+        run: npm run test:server
+      - name: Browser, offline queue and local WebRTC
+        timeout-minutes: 18
+        env:
+          RAHA_E2E: '1'
+          RAHA_TEST_URL: http://127.0.0.1:19390/gap/
+          RAHA_TEST_DB_PASSWORD: test-only-not-secret
+        run: |
+          set -eu
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
+          test ! -f gap/config.php
+          php gap/tests/ci-browser.php ui
+          php -S 127.0.0.1:19390 -t public_html > "$RUNNER_TEMP/raha-php.log" 2>&1 &
+          srv=$!
+          trap 'kill "$srv" || true; rm -f gap/config.php' EXIT
+          npm run test:ui
+          rm gap/config.php
+          php gap/tests/ci-browser.php live
+          npm run test:live

@@ -1,0 +1,7 @@
+config.php
+secrets.json
+secrets.lock
+updates/
+*.log
+maintenance.lock
+update.lock

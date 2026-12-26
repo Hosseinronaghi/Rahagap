@@ -1,0 +1,13 @@
+{
+  "name": "raha-gap",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node gap/tests/crypto.test.mjs && node gap/tests/recovery.test.mjs && node gap/tests/trust.test.mjs && node gap/tests/config.test.mjs && node gap/tests/features.test.mjs && node gap/tests/rtc-inbox.test.mjs && node gap/tests/security08.test.mjs && node --test gap/tests/unlock-attempt.test.mjs && node --test gap/tests/message-model.test.mjs && node --test gap/tests/notification-model.test.mjs && node --test gap/tests/group-retry.test.mjs && node --test gap/tests/chat-view.test.mjs",
+    "build": "node gap/tools/build.mjs",
+    "test:server": "node gap/tests/run-server.mjs",
+    "test:ui": "node gap/tests/release103-ui.test.mjs && node gap/tests/update-state-ui.test.mjs && node gap/tests/offline-queue-browser.test.mjs && node gap/tests/group-visibility.test.mjs && node gap/tests/webview-fallback.test.mjs",
+    "test:live": "node gap/tests/live-ui.test.mjs"
+  }
+}
