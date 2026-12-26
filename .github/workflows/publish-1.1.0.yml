@@ -1,0 +1,38 @@
+name: Publish signed Raha Gap 1.1.0
+on:
+  push:
+    branches: ['publish/v1.1.0']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Hosseinronaghi/Rahagap'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify signed artifacts, publish and check release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: Hosseinronaghi/Rahagap
+          SOURCE: 89d00b75bb240ddd1f65a1fd7d792b01c6050ede
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          sha256sum --check SHA256SUMS.txt
+          gh release create v1.1.0 --target "$SOURCE" --draft --title 'Raha Gap 1.1.0 | رها گپ' --notes-file ../RELEASE-NOTES.md ./*
+          release_id=$(gh api "repos/$GH_REPO/releases" --jq '.[] | select(.tag_name=="v1.1.0" and .draft==true) | .id')
+          [[ "$release_id" =~ ^[0-9]+$ ]]
+          gh api "repos/$GH_REPO/releases/$release_id/assets" > "$RUNNER_TEMP/assets.json"
+          test "$(jq 'length' "$RUNNER_TEMP/assets.json")" = 5
+          for file in *; do
+            asset=$(jq -er --arg name "$file" '.[] | select(.name==$name and .state=="uploaded") | .id' "$RUNNER_TEMP/assets.json")
+            gh api "repos/$GH_REPO/releases/assets/$asset" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/$file"
+            cmp "$file" "$RUNNER_TEMP/$file"
+          done
+          gh api --method PATCH "repos/$GH_REPO/releases/$release_id" -F draft=false -f make_latest=true --jq .html_url
+          test "$(gh api repos/Hosseinronaghi/Rahagap/git/ref/tags/v1.1.0 --jq .object.sha)" = "$SOURCE"
+          gh release view v1.1.0 --json url,isDraft,tagName,assets --jq '{url,isDraft,tagName,files:[.assets[]|{name,size,state}]}'
