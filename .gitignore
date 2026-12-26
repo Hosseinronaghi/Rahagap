@@ -1,0 +1,49 @@
+# Local configuration and credentials
+**/config.php
+**/secrets.json
+**/secrets.lock
+**/maintenance.lock
+**/update.lock
+**/updates/
+*.jks
+*.keystore
+key.properties
+signing/
+# Build/runtime output
+.gradle/
+.kotlin/
+**/build/
+android/local.properties
+node_modules/
+*.apk
+*.aab
+*.log
+.DS_Store
+# Push credentials, signing bundles and generated locks
+**/webpush-vapid.json
+**/webpush-vapid.json.lock
+**/firebase-service-account.json
+**/google-services.json
+*.p12
+*.idsig
+
+# Publisher trust anchor is public; its private signing material is never committed.
+publisher.key
+*-Private-*.zip
+*.publisher-private
+
+# Generated test fixtures and local operator files
+/gap/tests/fixture.json
+/gap/tests/security08-fixture.json
+/validation/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.sql.gz
+*.sql.xz
+*.sqlite
+*.sqlite3
+keystore-password.txt
+*.bundle
