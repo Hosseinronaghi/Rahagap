@@ -84,6 +84,9 @@ try{
  await b.locator('#messages .bubble').filter({hasText:'تاریخچه خط 24 ·'}).waitFor({timeout:45000});
  await b.evaluate(()=>document.documentElement.style.setProperty('--reading-scale','1.3'));
  await b.setViewportSize({width:320,height:395});
+ // setViewportSize can resolve before the resize handler has updated --native-height.
+ // Sample after layout, keeping the original bounds and zoom assertions intact.
+ await b.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve(true)))));
  const narrow=await b.evaluate(()=>{const y=e=>e.getBoundingClientRect(),m=y(document.querySelector('#messages')),c=y(document.querySelector('#sendForm'));
   return m.height>115&&c.bottom<=innerHeight&&document.querySelector('.conversation-header').scrollWidth<=320&&visualViewport.scale===1;});
  ok(narrow,'short 320px Android-style viewport with 130% text leaves visible message area and composer');
